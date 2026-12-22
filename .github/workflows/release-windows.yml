@@ -49,6 +49,7 @@ jobs:
           pyinstaller --noconfirm --windowed --name SAVES_Studio
           --collect-all av --collect-all pyqtgraph
           --add-data "schemas;schemas"
+          --add-data "VERSION;."
           main.py
 
       - name: Portable zip

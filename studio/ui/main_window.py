@@ -87,6 +87,7 @@ from studio.ui.redcap_dialog import RedcapSettingsDialog, busy, saved_token, sav
 from studio.ui.technician import EventTypeDialog, TechnicianDialog
 from studio.ui.video_panel import VideoPanel
 from studio.ui.workers import start_job
+from studio.version import app_version
 from studio.video import find_audio_events, has_audio
 
 QUALITY_COLORS = {
@@ -194,6 +195,11 @@ class MainWindow(QMainWindow):
         self._build_actions()
         self._build_ui()
         self._build_shortcuts()
+        # In the right corner of the status bar, where its messages do not
+        # cover it.
+        self.version_label = QLabel(f"SAVES {app_version()}".strip())
+        self.version_label.setStyleSheet("color: gray; font-size: 10px;")
+        self.statusBar().addPermanentWidget(self.version_label)
         self.refresh_all()
 
     # ==================================================================
