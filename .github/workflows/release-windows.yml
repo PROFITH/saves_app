@@ -13,6 +13,10 @@ on:
       tag:
         description: 'Tag of the release (e.g. v1.0.0); created on this commit if it does not exist'
         required: true
+      prerelease:
+        description: 'Pre-release: to be tried before it replaces the latest release'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -81,6 +85,8 @@ jobs:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
           name: SAVES Studio ${{ github.event.inputs.tag || github.ref_name }}
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease }}
+          make_latest: ${{ (github.event_name == 'workflow_dispatch' && inputs.prerelease) && 'false' || 'true' }}
           body: Install with SAVES_Studio_setup_${{ steps.version.outputs.version }}.exe, or unzip the portable zip and run SAVES_Studio.exe.
           files: |
             SAVES_Studio_*_windows.zip
