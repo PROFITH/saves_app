@@ -820,3 +820,10 @@ def test_main_window_corrects_an_activity_on_the_video(clean_demo, monkeypatch, 
     window.edit_activity("restore", start + 10.0)
     assert window.project.activity_edit(activity.activity_index, activity.attempt) is None
     assert window.engine.session.activities[1].start_time.timestamp() == pytest.approx(start)
+
+
+def test_the_window_shows_the_version_in_use(tmp_path, monkeypatch):
+    version = (Path(__file__).resolve().parents[1] / "VERSION").read_text(encoding="utf-8").strip()
+    _, window = _window(tmp_path, monkeypatch)
+    assert window.version_label.text() == f"SAVES {version}"
+    window.close()
